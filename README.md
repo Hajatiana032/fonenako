@@ -1,4 +1,4 @@
-# Fonენako
+# Fonenako
 
 Fonenako is a real estate marketplace project for discovering properties to buy or rent. The application is built with Symfony and currently includes a landing page, account registration and login, and the initial property and user data models.
 
