@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+  {{ parent() }}{% endblock %}
+
+{% set propertiesType = [{type:"HOUSE", label:"Maison"}, {type:"APARTMENT", label:"Appartement"}, {type:"Villa", label:"Villa" }, {type:"STORE_FRONT", label:"Local commercial"}, {type:"Office", label:"Bureau"}, {type:"WAREHOUSE", label:"Entrepôt"}] %}
+
+
+{% block body %}
+  <div class="card shadow-md bg-accent/25 lg:p-5">
+    <div class="card-body p-3">
+      <h2 class="card-title">Votre prochain chez-vous commence ici.</h2>
+      <p>Maisons, appartements, villas et terrains à vendre ou à louer.</p>
+      <div class="card mt-5">
+        <div class="card-body p-2 lg:p-10">
+          <form action="/" method="get">
+            <div class="filter">
+              {% for customer_category in enum('App\\Enum\\Customer').cases %}
+                <input
+                  type="radio"
+                  class="btn btn-soft {{ customer_category.label === 'Acheter'?"
+                  btn-accent":"btn-success" }}"
+                  name="customer_category"
+                  value="{{ customer_category.name }}"
+                  aria-label="{{ customer_category.label }}">
+              {% endfor %}
+              <input
+                class="btn btn-circle btn-xs filter-reset"
+                type="radio"
+                name="propertyCategory"
+                aria-label="All" />
+            </div>
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-2 mt-3 items-end">
+              <div>
+                <label for="location">Localisation</label>
+                <input type="text" name="location" id="location" class="input" placeholder="Ville, quartier,...">
+              </div>
+              <div>
+                <label for="propertyType">Type de bien</label>
+                <select name="propertyType" id="propertyType" class="select">
+                  <option value="">Sélectionner une option</option>
+                  {% for propertyType in enum('App\\Enum\\PropertyType').cases %}
+                    <option value="{{ propertyType.name }}">{{ propertyType.label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div data-input-number>
+                <label for="maxBudget">Budget max</label>
+                <div class="input">
+                  <input
+                    type="text"
+                    id="maxBudget"
+                    name="maxBudget"
+                    aria-label="Label input number"
+                    data-input-number-input
+                    id="maxBudget">
+                  <span class="my-auto flex gap-3">
+                    <button
+                      type="button"
+                      class=" size-5.5 min-h-0 rounded-sm p-0"
+                      aria-label="Decrement button"
+                      data-input-number-decrement>
+                      <span class="fa-solid fa-minus size-3.5 shrink-0"></span>
+                    </button>
+                    <button
+                      type="button"
+                      class="size-5.5 min-h-0 rounded-sm p-0"
+                      aria-label="Increment button"
+                      data-input-number-increment>
+                      <span class="fa-solid fa-plus size-3.5 shrink-0"></span>
+                    </button>
+                  </span>
+                </div>
+              </div>
+              <div class="md:col-span-3 lg:col-span-1">
+                <button type="submit" class="btn btn-secondary w-full">
+                  <i class="fa-solid fa-search"></i>
+                  Rechercher
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% include 'home/last_post.html.twig' %}
+{% endblock %}
