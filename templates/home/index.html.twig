@@ -1,11 +1,8 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-  {{ parent() }}{% endblock %}
-
-{% set propertiesType = [{type:"HOUSE", label:"Maison"}, {type:"APARTMENT", label:"Appartement"}, {type:"Villa", label:"Villa" }, {type:"STORE_FRONT", label:"Local commercial"}, {type:"Office", label:"Bureau"}, {type:"WAREHOUSE", label:"Entrepôt"}] %}
-
-
+  {{ parent() }}
+{% endblock %}
 {% block body %}
   <div class="card shadow-md bg-accent/25 lg:p-5">
     <div class="card-body p-3">
@@ -22,13 +19,15 @@
                   btn-accent":"btn-success" }}"
                   name="customer_category"
                   value="{{ customer_category.name }}"
-                  aria-label="{{ customer_category.label }}">
+                  aria-label="{{ customer_category.label }}"
+                >
               {% endfor %}
               <input
                 class="btn btn-circle btn-xs filter-reset"
                 type="radio"
-                name="propertyCategory"
-                aria-label="All" />
+                name="customer_category"
+                aria-label="All"
+              />
             </div>
             <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-2 mt-3 items-end">
               <div>
@@ -53,20 +52,23 @@
                     name="maxBudget"
                     aria-label="Label input number"
                     data-input-number-input
-                    id="maxBudget">
+                    id="maxBudget"
+                  >
                   <span class="my-auto flex gap-3">
                     <button
                       type="button"
                       class=" size-5.5 min-h-0 rounded-sm p-0"
                       aria-label="Decrement button"
-                      data-input-number-decrement>
+                      data-input-number-decrement
+                    >
                       <span class="fa-solid fa-minus size-3.5 shrink-0"></span>
                     </button>
                     <button
                       type="button"
                       class="size-5.5 min-h-0 rounded-sm p-0"
                       aria-label="Increment button"
-                      data-input-number-increment>
+                      data-input-number-increment
+                    >
                       <span class="fa-solid fa-plus size-3.5 shrink-0"></span>
                     </button>
                   </span>
@@ -83,6 +85,9 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="grid lg:grid-cols-2">
+    {% include "home/stats.html.twig" with {totalUsers: totalUsers, totalProperties: totalProperties} %}
   </div>
   {% include 'home/last_post.html.twig' %}
 {% endblock %}

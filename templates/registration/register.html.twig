@@ -1,27 +1,29 @@
 {% extends 'base.html.twig' %}
-{% form_theme registrationForm 'daisyui_5_layout.html.twig' %}
 
 {% block title %}
-  Register{% endblock %}
+  Register
+{% endblock %}
 
-{% set fields=["lastname", "firstname", "phone", "email", "plainPassword", "agreeTerms"] %}
 {% block body %}
   <h1 class="text-2xl text-center">Fonenako</h1>
 
-  {{ form_start(registrationForm) }}
+  {{ form_start(registrationForm, {'attr': {'novalidate': "novalidate"}}) }}
   <div class="max-w-sm space-y-3 mx-auto">
-    {% for field in fields %}
-      <div class="{{ field === 'agreeTerms' ? 'flex items-center' }}">
-        <div class="{{ field === " agreeTerms" ? "order-last" }}">
-          {{ form_label(registrationForm[field]) }}
+    {% for field in registrationForm %}
+      {% if field.vars.name != '_token' %}
+        <div class="mb-3">
+          {% if "checkbox" in field.vars.block_prefixes %}
+            <div class="flex items-center gap-2">
+              {{ form_widget(field) }}
+              {{ form_label(field) }}
+            </div>
+          {% else %}
+            {{ form_label(field) }}
+            {{ form_widget(field) }}
+          {% endif %}
+          {{ form_errors(field) }}
         </div>
-        <div class="{{ field ==='agreeTerms' ? 'order-first mr-2' }}">
-          {{ form_widget(registrationForm[field]) }}
-        </div>
-        <div class="text-error">
-          {{ form_errors(registrationForm[field]) }}
-        </div>
-      </div>
+      {% endif %}
     {% endfor %}
     <button type="submit" class="btn btn-secondary mt-5 w-full">Terminer</button>
     {{ form_end(registrationForm) }}

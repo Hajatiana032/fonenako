@@ -3,11 +3,12 @@
 namespace App\Form;
 
 use App\Entity\User;
+use libphonenumber\PhoneNumberFormat;
+use Misd\PhoneNumberBundle\Form\Type\PhoneNumberType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -21,20 +22,22 @@ class RegistrationFormType extends AbstractType
     {
         $builder
             ->add('lastname', TextType::class, ['label' => "Nom", 'required' => false])
-            ->add('firstname', TextType::class, ['label' => "Prénom"])
-            ->add('phone', TelType::class, ['label' => 'Numéro de téléphone', 'constraints' => [new NotBlank()]])
-            ->add('email', EmailType::class, [
-                'label' => 'Adresse e-mail'
+            ->add('firstname', TextType::class, [
+                'label' => "Prénom",
+                'constraints' => [new NotBlank()]
             ])
-            ->add('agreeTerms', CheckboxType::class, [
-                'label' => 'Accepter les conditions d\'utilisations',
-                'attr' => ['class'],
-                'mapped' => false,
-                'constraints' => [
-                    new IsTrue(
-                        message: 'Vous devez accepter les conditions d\'utilisations',
-                    ),
-                ],
+            ->add('phone', PhoneNumberType::class, [
+                'label' => 'Numéro de téléphone',
+                'attr' => ['placeholder' => 'Ex: 032 00 000 00'],
+                'default_region' => 'MG',
+                'widget' => PhoneNumberType::WIDGET_SINGLE_TEXT,
+                'format' => PhoneNumberFormat::NATIONAL,
+                'number_type' => PhoneNumberType::NUMBER_TYPE_TEL,
+                'constraints' => [new NotBlank()],
+            ])
+            ->add('email', EmailType::class, [
+                'label' => 'Adresse e-mail',
+                'constraints' => [new NotBlank()]
             ])
             ->add('plainPassword', PasswordType::class, [
                 // instead of being set onto the object directly,
@@ -43,15 +46,19 @@ class RegistrationFormType extends AbstractType
                 'mapped' => false,
                 'attr' => ['autocomplete' => 'new-password'],
                 'constraints' => [
-                    new NotBlank(
-                        message: 'Please enter a password',
-                    ),
+                    new NotBlank(),
                     new Length(
                         min: 6,
-                        minMessage: 'Your password should be at least {{ limit }} characters',
                         // max length allowed by Symfony for security reasons
                         max: 4096,
                     ),
+                ],
+            ])
+            ->add('agreeTerms', CheckboxType::class, [
+                'label' => 'Accepter les conditions d\'utilisations',
+                'mapped' => false,
+                'constraints' => [
+                    new IsTrue(),
                 ],
             ])
         ;
