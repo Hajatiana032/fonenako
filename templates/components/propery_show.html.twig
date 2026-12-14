@@ -1,0 +1,28 @@
+<div class="card shadow">
+    <div class="card-body">
+        <div class="card-title">
+            <div class="flex justify-between items-center">
+                <h1>{{ property.title }}</h1>
+                <div>
+                    <div class="badge badge-success badge-sm">{{ property.isAvailable ? "disponible" }}</div>
+                    <div class="text-end tooltip">
+                        <button class="tooltip-toggle" aria-label="Enregistrer">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-3">
+                <div class="badge">{{ property.propertyType.label }}</div>
+                <div class="text-sm">{{ property.createdAt|date("d-M-Y") }}</div>
+            </div>
+        </div>
+        <div class="divider">
+            <h1 class="text-xl font-semibold">Surfaces</h1>
+        </div>
+        <div class="flex">
+            <p class="text-xl">Habitable: {{ property.livingArea|number_format(0, '', ' ') }} m²</p>
+            <p class="text-xl text-end">Terrain: {{ property.landArea|number_format(0, '', ' ') }} m²</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+{% if properties|length >= 1 %}
+    <div class="grid lg:grid-cols-3 gap-3">
+        {% for property in properties %}
+            <div class="card shadow border-2 hover:cursor-pointer hover:scale-103 transition duration-500 ease-in-out">
+                <div class="card-body">
+                    <div class="card-title">
+                        <div class="font-semibold text-sm">
+                            <i class="fa-solid fa-location-dot"></i>
+                            {{ property.location }}
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-2">
+                                <p>
+                                    {% if property.title|length > 20 %}
+                                        {{ property.title|slice(0, 20) }}...
+                                    {% else %}
+                                        {{ property.title }}
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <span class="badge badge-success">Disponible</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="badge badge-neutral">{{ property.propertyType.label }}</span>
+                            <span class="text-sm">{{ property.createdAt|date("d-M-Y") }}</span>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <p>Surfaces</p>
+                    <div class="flex justify-between text-sm">
+                        <p>Habitable: {{ property.livingArea }} m²</p>
+                        <p class="text-end">Terrain: {{ property.landArea }} m²</p>
+                    </div>
+                    <div class="flex justify-between text-lg font-semibold">
+                        <p>Prix</p>
+                        <p class="text-end text-success">{{ property.price|number_format(0, '', ' ') }} Ariary</p>
+                    </div>
+                    <div class="card-actions justify-end">
+                        {% set path =
+                            property.propertyCategory.value == "forRent" ?
+                            path('app_for_rent_show', {slug : property.slug}) :
+                             path('app_for_sale_show', {slug : property.slug})
+                        %}
+                        <a href="{{ path }}" class="btn btn-info">Plus d'infos</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% if properties|length == 0 %}
+    <div
+        class="alert alert-info text-center"
+        role="alert"
+    >
+        Aucun bien à acheter
+    </div>
+{% endif %}
+<div class="navigation mt-3">
+    {{ knp_pagination_render(properties) }}
+</div>

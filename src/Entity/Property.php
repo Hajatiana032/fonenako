@@ -55,6 +55,9 @@ class Property
     #[ORM\Column]
     private ?bool $isAvailable = true;
 
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable("now", new DateTimeZone("Indian/Antananarivo"));
@@ -214,5 +217,17 @@ class Property
     public function setCreatedAtValue(): void
     {
         $this->updatedAt = new \DateTimeImmutable("now", new \DateTimeZone("Indian/Antananarivo"));
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
+
+        return $this;
     }
 }

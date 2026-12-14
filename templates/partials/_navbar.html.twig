@@ -1,4 +1,9 @@
-{% set links = [{label: "Accueil", href: path("app_home")}, {label: "Acheter", href: path("app_for_sale")}, {label: "Louer", href: "/louer"}, {label: "Publier", href: "/publier"}] %}
+{% set links = [
+  {label: "Accueil", href: path("app_home"), exact:true},
+  {label: "Acheter", href: path("app_for_sale")},
+  {label: "Louer", href: path('app_for_rent')},
+  {label: "Publier", href: "/publier"}]
+%}
 <nav class="navbar rounded-box shadow-base-300/20 shadow-sm">
   <div class="w-full md:flex md:items-center md:gap-2">
     <div class="flex items-center justify-between">
@@ -24,8 +29,21 @@
       class="md:navbar-end collapse hidden items-center grow basis-full overflow-hidden transition-[height] duration-300 max-md:w-full"
     >
       <ul class="menu md:menu-horizontal gap-2 p-0 mx-auto text-base max-md:mt-2">
+        {% set current = app.request.pathInfo %}
         {% for link in links %}
-          <li><a href="{{ link.href }}" class="hover:bg-secondary hover:text-secondary-content {{ link.href === app.request.pathInfo ? " bg-secondary text-secondary-content" }}">{{ link.label }}</a></li>
+          {% set active = link.exact is defined
+            ? current == link.href
+            : current starts with link.href
+          %}
+          <li>
+            <a
+              href="{{ link.href }}"
+              class="hover:bg-secondary hover:text-secondary-content {{ active ? 'bg-secondary text-secondary-content' : '' }}"
+              {% if active %}aria-current="page"{% endif %}
+            >
+              {{ link.label }}
+            </a>
+          </li>
         {% endfor %}
       </ul>
       <ul class="menu md:menu-horizontal gap-2 max-md:mt-2">

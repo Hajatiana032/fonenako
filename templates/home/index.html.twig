@@ -89,5 +89,5 @@
   <div class="grid lg:grid-cols-2">
     {% include "home/stats.html.twig" with {totalUsers: totalUsers, totalProperties: totalProperties} %}
   </div>
-  {% include 'home/last_post.html.twig' %}
+  {% include 'home/lastest_property.html.twig' with {latestProperties: latestProperties} %}
 {% endblock %}

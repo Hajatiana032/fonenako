@@ -5,36 +5,5 @@
 {% endblock %}
 
 {% block body %}
-    {% if properties|length >= 1 %}
-        <div class="grid lg:grid-cols-4 gap-3">
-            {% for property in properties %}
-                <div class="card shadowc">
-                    <div class="card-body">
-                        <div class="card-title">
-                            <div class="flex justify-between">
-                                <p>{{ property.title }}</p>
-                                <span class="badge badge-success">{{ property.isAvailable ? "Disponible" }}</span>
-                            </div>
-                            <span class="badge badge-neutral">{{ property.propertyType.label }}</span>
-                        </div>
-                        <div>{{ property.description }}</div>
-                        <div class="card-actions justify-end">
-                            <a href="" class="btn btn-info">Plus d'infos</a>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-    {% if properties|length == 0 %}
-        <div
-            class="alert alert-info text-center"
-            role="alert"
-        >
-            Aucun bien à acheter
-        </div>
-    {% endif %}
-    <div class="navigation mt-3">
-        {{ knp_pagination_render(properties) }}
-    </div>
+    {% include "components/properties_list.html.twig" %}
 {% endblock %}

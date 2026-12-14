@@ -11,7 +11,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserFixtures extends Fixture
 {
-    public const USER_REFERENCE = 'user';
+    public const USER_REFERENCE = 'user-';
 
     public function __construct(private readonly UserPasswordHasherInterface $passwordHasher, private readonly PhoneNumberUtil $phoneNumber) {}
 
@@ -28,7 +28,7 @@ class UserFixtures extends Fixture
             ->setUsername($johnDoe->getFirstname() . ' ' . $johnDoe->getLastname());
 
         $manager->persist($johnDoe);
-        $this->addReference(self::USER_REFERENCE, $johnDoe);
+        $this->addReference(self::USER_REFERENCE . 'john-doe', $johnDoe);
 
         for ($i = 0; $i < 10; $i++) {
             $phone_operator = array_rand($phone_prefixes);
@@ -38,13 +38,13 @@ class UserFixtures extends Fixture
             $user = new User();
             $user->setFirstname($faker->firstName())
                 ->setLastname($faker->lastName())
-                ->setEmail($user->getFirstname() . $user->getLastname() . '@email.com')
+                ->setEmail($faker->unique()->safeEmail())
                 ->setPassword($this->passwordHasher->hashPassword($user, "password"))
                 ->setPhone($this->phoneNumber->parse($phone, "MG"))
                 ->setUsername($user->getFirstname() . ' ' . $user->getLastname());
 
             $manager->persist($user);
-            $this->setReference(self::USER_REFERENCE, $user);
+            $this->setReference(self::USER_REFERENCE . $i, $user);
         }
 
         $manager->flush();

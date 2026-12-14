@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Property;
 use App\Repository\PropertyRepository;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,6 +18,14 @@ final class ForSaleController extends AbstractController
         $query =  $propertyRepository->findBy(['isAvailable' => true, 'propertyCategory' => 'forSale']);
         return $this->render('for_sale/index.html.twig', [
             'properties' => $paginator->paginate($query, $request->query->get('page', 1), 12)
+        ]);
+    }
+
+    #[Route('/acheter/{slug:property}', 'app_for_sale_show')]
+    public function show(Property $property): Response
+    {
+        return $this->render('for_sale/show.html.twig', [
+            'property' => $property
         ]);
     }
 }

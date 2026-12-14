@@ -1,0 +1,42 @@
+<h1 class="text-2xl font-semibold mt-10">Annonces récentes</h1>
+<div class="mt-5 grid grid-cols-3 gap-3">
+  {% for latestProperty in latestProperties %}
+    <div class="card w-full shadow border-2 hover:cursor-pointer hover:scale-103 transition duration-500 ease-in-out">
+      <div class="card-body">
+        <div class="card-title text-lg">
+          <div class="font-semibold text-lg">
+            <i class="fa-solid fa-location-dot"></i>
+            {{ latestProperty.location }}
+          </div>
+          <div class="flex items-center justify-between">
+            <h1>
+              {{ latestProperty.title }}
+            </h1>
+            <span class="badge badge-success">Disponible</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="flex gap-2">
+              <span class="badge badge-neutral">{{ latestProperty.propertyType.label }}</span>
+              <span class="badge badge-accent">{{ latestProperty.propertyCategory.label }}</span>
+            </div>
+            <span class="text-sm">{{ latestProperty.createdAt|date("d-M-Y") }}</span>
+          </div>
+        </div>
+        <hr>
+        <p>Surfaces</p>
+        <div class="flex justify-between text-sm">
+          <p>Habitable: {{ latestProperty.livingArea }} m²</p>
+          <p class="text-end">Terrain: {{ latestProperty.landArea }} m²</p>
+        </div>
+        <div class="flex justify-between text-lg font-semibold">
+          <p>Prix</p>
+          <p class="text-end text-success">{{ latestProperty.price|number_format(0, '', ' ') }} Ariary</p>
+        </div>
+        <div class="card-actions justify-end">
+          {% set path = latestProperty.propertyCategory.value == "forRent" ? path('app_for_rent_show', {slug : latestProperty.slug}) : path('app_for_sale_show', {slug : latestProperty.slug}) %}
+          <a href="{{ path }}" class="btn btn-info">Plus d'infos</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

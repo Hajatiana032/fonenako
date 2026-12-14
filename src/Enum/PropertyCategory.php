@@ -10,8 +10,8 @@ enum PropertyCategory: string
     public function label(): string
     {
         return match ($this) {
-            self::FORSALE => "Vendre",
-            self::FORRENT => "Louer"
+            self::FORSALE => "À vendre",
+            self::FORRENT => "À louer"
         };
     }
 }
