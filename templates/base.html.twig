@@ -6,12 +6,11 @@
     <title>{% block title %}Fonenako{% endblock %}</title>
 
     {% block stylesheets %}
-      <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+      {{ reprise_entry_link_tags('app') }}
     {% endblock %}
 
     {% block javascripts %}
-      {% block importmap %}
-        {{ importmap('app') }}{% endblock %}
+      {{ reprise_entry_script_tags('app') }}
     {% endblock %}
 
     {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}

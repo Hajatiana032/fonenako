@@ -12,7 +12,14 @@
                             <div class="flex items-center gap-x-2">
                                 <p>
                                     {% if property.title|length > 20 %}
-                                        {{ property.title|slice(0, 20) }}...
+                                        <div class="tooltip">
+                                            <span class="tooltip-toggle">
+                                                {{ property.title|slice(0, 20) }}...
+                                            </span>
+                                            <span class="tooltip-content tooltip-shown:opacity-100 tooltip-shown:visible" role="tooltip">
+                                                <span class="tooltip-body">{{ property.title }}</span>
+                                            </span>
+                                        </div>
                                     {% else %}
                                         {{ property.title }}
                                     {% endif %}

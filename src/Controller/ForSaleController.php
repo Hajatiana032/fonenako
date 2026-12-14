@@ -15,7 +15,7 @@ final class ForSaleController extends AbstractController
     #[Route('/acheter', name: 'app_for_sale')]
     public function index(PropertyRepository $propertyRepository, PaginatorInterface $paginator, Request $request): Response
     {
-        $query =  $propertyRepository->findBy(['isAvailable' => true, 'propertyCategory' => 'forSale']);
+        $query =  $propertyRepository->findBy(['isAvailable' => true, 'propertyCategory' => 'forSale'], ['createdAt' => 'DESC']);
         return $this->render('for_sale/index.html.twig', [
             'properties' => $paginator->paginate($query, $request->query->get('page', 1), 12)
         ]);
